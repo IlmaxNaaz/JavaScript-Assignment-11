@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark-Sheet Calculator</title>
+    <script>
+        function calculate(){
+            var s1, s2, s3, s4, s5, s6, total, percentage;
+            s1 = parseInt(document.frm.sub1.value);
+            s2 = parseInt(document.frm.sub2.value);
+            s3 = parseInt(document.frm.sub3.value);
+            s4 = parseInt(document.frm.sub4.value);
+            s5 = parseInt(document.frm.sub5.value);
+            s6 = parseInt(document.frm.sub6.value);
+            total = s1 + s2 + s3 + s4 + s5 + s6;
+            percentage = total*100/600;
+            document.frm.total.value = total;
+            document.frm.percentage.value = percentage;
+            if(percentage >= 90){
+                document.frm.grd.value = "A+";
+            }
+            else if (percentage >= 80){
+                document.frm.grd.value = "A";
+            }
+            else if (percentage >= 70){
+                document.frm.grd.value = "B";
+            }
+            else if (percentage >= 60){
+                document.frm.grd.value = "C";
+            }
+            else if (percentage >= 50){
+                document.frm.grd.value = "D";
+            }
+            else{
+                document.frm.grd.value = "Fail";
+            }
+        }   
+
+    </script>
+</head>
+<body>
+    <form name="frm">
+        <table>
+            <tr>
+                <td>Hindi</td>
+                <td>
+                    <input type="text" name="sub1" min="0" max="100"> (Max:100)
+                </td>
+            </tr>
+            <tr>
+                <td>English</td>
+                <td>
+                    <input type="text" name="sub2" min="0" max="100"> (Max:100)
+                </td>
+            </tr>
+            <tr>
+                <td>Maths</td>
+                <td>
+                    <input type="text" name="sub3" min="0" max="100"> (Max:100)
+                </td>
+            </tr>
+            <tr>
+                <td>Science</td>
+                <td>
+                    <input type="text" name="sub4" min="0" max="100"> (Max:100)
+                </td>
+            </tr>
+            <tr>
+                <td>Art</td>
+                <td>
+                    <input type="text" name="sub5" min="0" max="100"> (Max:100)
+                </td>
+            </tr>
+            <tr>
+                <td>Computer</td>
+                <td>
+                    <input type="text" name="sub6" min="0" max="100"> (Max:100)
+                </td>
+            </tr>
+            <tr>
+                <td>Total</td>
+                <td>
+                    <input type="text" name="total" min="0" max="100" readonly>
+                </td>
+            </tr>
+            <tr>
+                <td>Percentage</td>
+                <td>
+                    <input type="text" name="percentage" min="0" max="100" readonly>
+                </td>
+            </tr>
+            <tr>
+                <td>Grade</td>
+                <td>
+                    <input type="text" name="grd">
+                </td>
+            </tr>
+            <tr>
+                <td>Calculate</td>
+                <td>
+                    <input type="button" value="Calculate" onclick="calculate()">
+                </td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>
